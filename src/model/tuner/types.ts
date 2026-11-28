@@ -160,12 +160,14 @@ export interface TunerRequestOptions {
 export interface TunerProgramStreamRequest extends TunerRequestOptions {
     readonly programId: ProgramId;
     readonly priority: number;
+    readonly decode: boolean;
 }
 
 /** サービス（チャンネル）指定でのストリーム開始要求。`priority`の意味は`TunerProgramStreamRequest`と同じ。 */
 export interface TunerServiceStreamRequest extends TunerRequestOptions {
     readonly serviceId: TunerServerId;
     readonly priority: number;
+    readonly decode: boolean;
 }
 
 /**

@@ -385,7 +385,11 @@ export default abstract class LiveStreamBaseModel
 
         this.log.stream.info(`get mirakurun service stream: ${this.processOption.channelId}`);
         const handle = await this.tunerServerAccess
-            .openServiceStream({ serviceId: this.processOption.channelId, priority: config.streamingPriority })
+            .openServiceStream({
+                serviceId: this.processOption.channelId,
+                priority: config.streamingPriority,
+                decode: true,
+            })
             .catch(err => {
                 if (this.processOption !== null) {
                     this.log.stream.error(`get mirakurun service stream failed: ${this.processOption.channelId}`);

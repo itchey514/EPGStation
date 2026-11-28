@@ -372,7 +372,7 @@ export default class TunerServerAccessModel implements TunerServerAccess {
 
     public openProgramStream(request: TunerProgramStreamRequest): Promise<TunerStreamHandle> {
         return this.openStream(
-            `/api/programs/${validId(request.programId)}/stream?decode=1`,
+            `/api/programs/${validId(request.programId)}/stream?decode=${request.decode ? '1' : '0'}`,
             request.priority,
             request.signal,
         );
@@ -380,7 +380,7 @@ export default class TunerServerAccessModel implements TunerServerAccess {
 
     public openServiceStream(request: TunerServiceStreamRequest): Promise<TunerStreamHandle> {
         return this.openStream(
-            `/api/services/${validId(request.serviceId)}/stream?decode=1`,
+            `/api/services/${validId(request.serviceId)}/stream?decode=${request.decode ? '1' : '0'}`,
             request.priority,
             request.signal,
         );

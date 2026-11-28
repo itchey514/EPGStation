@@ -259,7 +259,12 @@ export default class RecordingStreamCreator implements IRecordingStreamCreator {
         } else {
             // programId 指定予約
             return this.tunerServerAccess
-                .openProgramStream({ programId: reserve.programId, priority, signal: abortSignal })
+                .openProgramStream({
+                    programId: reserve.programId,
+                    priority,
+                    signal: abortSignal,
+                    decode: this.config.isDecodeStream,
+                })
                 .then(handle => this.adoptStream(handle));
         }
     }
@@ -321,7 +326,12 @@ export default class RecordingStreamCreator implements IRecordingStreamCreator {
 
         // mirakurun から channel stream を受け取る
         const channelStream = await this.tunerServerAccess
-            .openServiceStream({ serviceId: reserve.channelId, priority, signal: abortSignal })
+            .openServiceStream({
+                serviceId: reserve.channelId,
+                priority,
+                signal: abortSignal,
+                decode: this.config.isDecodeStream,
+            })
             .then(handle => this.adoptStream(handle))
             .catch(err => {
                 this.log.system.error(`stream get error ${reserve.channelId}`);
