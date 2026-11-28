@@ -19,8 +19,9 @@ export default interface IDropCheckerModel {
      * 先頭の chunk を録画ファイルと同じ位置から受け取る。
      * @param srcFilePath 元になる録画ファイルのパス
      * @param readableStream 監視対象の TS ストリーム
+     * @param isErrorLog エラーパケットの履歴を出力するか
      */
-    attach(srcFilePath: string, readableStream: stream.Readable): void;
+    attach(srcFilePath: string, readableStream: stream.Readable, isErrorLog: boolean): void;
     /** ドロップチェックを終了し、監視していたストリームから切り離す。 */
     stop(): Promise<void>;
     /**

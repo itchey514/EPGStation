@@ -151,6 +151,7 @@ export default interface IConfigFile {
     thumbnailMaxPending: number;
 
     // drop log
+    isEnabledDropLog: boolean; // drop log を有効にするか
     dropLog: string;
     isEnabledDropCheck: boolean; // drop check を有効にするか
 

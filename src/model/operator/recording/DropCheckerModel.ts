@@ -64,8 +64,9 @@ class DropCheckerModel implements IDropCheckerModel {
      * `prepare` の後に呼ぶ。await を挟まずにストリームへ繋ぐ。
      * @param srcFilePath: string ソースファイル
      * @param readableStream: stream.Readable drop をチェックするストリーム
+     * @param isErrorLog: boolean エラーパケットの履歴を出力するか
      */
-    public attach(srcFilePath: string, readableStream: stream.Readable): void {
+    public attach(srcFilePath: string, readableStream: stream.Readable, isErrorLog: boolean): void {
         this.transformStream = new stream.Transform({
             transform: function (chunk: any, _encoding: string, done: () => void): void {
                 this.push(chunk);
@@ -95,25 +96,31 @@ class DropCheckerModel implements IDropCheckerModel {
         });
 
         this.tsPacketAnalyzer.on('packetError', (pid, counter, expected) => {
-            this.appendFile(
-                `error: (pid: ${this.pidToString(pid)}, counter: ${counter || '-'}, expected: ${
-                    expected || '-'
-                }, time: ${this.getTime()})\n`,
-            );
+            if (isErrorLog === true) {
+                this.appendFile(
+                    `error: (pid: ${this.pidToString(pid)}, counter: ${counter || '-'}, expected: ${
+                        expected || '-'
+                    }, time: ${this.getTime()})\n`,
+                );
+            }
             this.hasError = true;
         });
 
         this.tsPacketAnalyzer.on('packetDrop', (pid, counter, expected) => {
-            this.appendFile(
-                `drop (pid: ${this.pidToString(pid)}, counter: ${counter || '-'}, expected: ${
-                    expected || '-'
-                }, time: ${this.getTime()})\n`,
-            );
+            if (isErrorLog === true) {
+                this.appendFile(
+                    `drop (pid: ${this.pidToString(pid)}, counter: ${counter || '-'}, expected: ${
+                        expected || '-'
+                    }, time: ${this.getTime()})\n`,
+                );
+            }
             this.hasError = true;
         });
 
         this.tsPacketAnalyzer.on('packetScrambling', pid => {
-            this.appendFile(`scrambling (pid: ${this.pidToString(pid)}, time: ${this.getTime()})\n`);
+            if (isErrorLog === true) {
+                this.appendFile(`scrambling (pid: ${this.pidToString(pid)}, time: ${this.getTime()})\n`);
+            }
             this.hasError = true;
         });
 

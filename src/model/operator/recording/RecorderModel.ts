@@ -965,7 +965,7 @@ class RecorderModel implements IRecorderModel {
             }
             if (isDropCheckerPrepared === true) {
                 try {
-                    this.dropChecker.attach(recPath.fullPath, this.stream);
+                    this.dropChecker.attach(recPath.fullPath, this.stream, this.config.isEnabledDropLog);
                     isDropCheckerAttached = true;
                 } catch (err: any) {
                     this.log.system.error(`drop check error: ${recPath.fullPath}`);
